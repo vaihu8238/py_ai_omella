@@ -1,0 +1,128 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.main-container {
+    display: flex;
+    height: 100vh;
+}
+
+.avatar-section {
+    width: 35%;
+    background: #1f1f2e;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-section img {
+    width: 200px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.avatar-section img.talking {
+    box-shadow: 0 0 30px #00ffff;
+    transform: scale(1.05);
+}
+
+.chat-section {
+    width: 65%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+#chat-box {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.user-msg {
+    background: #667eea;
+    color: white;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+    text-align: right;
+}
+
+.ai-msg {
+    background: #eee;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+}
+
+.input-area {
+    display: flex;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 20px;
+    margin-left: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #667eea;
+    color: white;
+    cursor: pointer;
+}
+.talking {
+    animation: talk 0.4s infinite alternate;
+}
+
+@keyframes talk {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+.typing {
+    font-style: italic;
+    opacity: 0.6;
+}
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f0f1a;
+    color: white;
+    overflow: hidden;
+}
+
+.main-container {
+    display: flex;
+    height: 100vh;
+    backdrop-filter: blur(10px);
+}
+.user-msg {
+    background: linear-gradient(45deg,#667eea,#764ba2);
+    padding: 12px;
+    border-radius: 15px;
+    margin: 8px;
+    align-self: flex-end;
+    max-width: 70%;
+}
+
+.ai-msg {
+    background: #1e1e2f;
+    padding: 12px;
+    border-radius: 15px;
+    margin: 8px;
+    max-width: 70%;
+}

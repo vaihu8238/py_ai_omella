@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vaibhavi AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="main-container">
+
+    <div class="avatar-section">
+        <img src="{{ url_for('static', filename='avatar.png') }}" id="avatar">
+        <h2>Vaibhavi AI</h2>
+    </div>
+
+    <div class="chat-section">
+        <div id="chat-box"></div>
+
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Ask something...">
+            <button id="send-btn">Send</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Correct particles CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 80 },
+    size: { value: 3 },
+    move: { speed: 2 }
+  }
+});
+
+document.getElementById("send-btn").addEventListener("click", sendMessage);
+
+function sendMessage() {
+
+    let inputField = document.getElementById("user-input");
+    let input = inputField.value.trim();
+    if (input === "") return;
+
+    let chatBox = document.getElementById("chat-box");
+
+    chatBox.innerHTML += "<div class='user-msg'>You: " + input + "</div>";
+    chatBox.innerHTML += "<div class='ai-msg typing' id='typing'>AI is typing...</div>";
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: input })
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        document.getElementById("typing").remove();
+
+        chatBox.innerHTML += "<div class='ai-msg'>" + data.response + "</div>";
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        inputField.value = "";
+
+        speakText(data.response);
+    })
+    .catch(error => console.log(error));
+}
+
+function speakText(text) {
+
+    if (!('speechSynthesis' in window)) {
+        alert("Speech not supported in this browser");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+
+    speech.onstart = function() {
+        document.getElementById("avatar").classList.add("talking");
+    };
+
+    speech.onend = function() {
+        document.getElementById("avatar").classList.remove("talking");
+    };
+
+    window.speechSynthesis.speak(speech);
+}
+
+</script>
+
+</body>
+</html>

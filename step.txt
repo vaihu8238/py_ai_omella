@@ -1,0 +1,91 @@
+Python install karo
+
+Ollama install karo
+
+tinyllama pull karo
+
+Flask + requests install karo
+
+app.py run karo
+
+Browser me open karo
+
+
+🔹 STEP 1 — Python Install
+
+Visit 👉 https://www.python.org
+
+Download latest Python
+
+Install karte waqt ✔ Add Python to PATH tick karna
+
+Check karne ke liye:
+
+python --version
+
+
+🔹 STEP 2 — Ollama Install (AI Engine)
+
+Ollama se hum free local AI run karte hain.
+
+Visit 👉 https://ollama.com
+
+Download for Windows
+
+Install normally
+
+Check:
+
+ollama --version
+
+Agar PowerShell me error aaye to direct path use karo:
+
+& "C:\Users\YourName\AppData\Local\Programs\Ollama\ollama.exe" --version
+
+
+🔹 STEP 3 — Fast AI Model Download
+
+8GB RAM ke liye best:
+
+& "C:\Users\YourName\AppData\Local\Programs\Ollama\ollama.exe" pull tinyllama
+
+Model size ~600MB
+Fast & lightweight.
+
+🔹 STEP 4 — Project Folder Banaye
+
+Desktop me:
+
+ai
+
+Uske andar:
+
+templates
+static
+app.py
+
+Structure aisa hona chahiye:
+
+ai/
+│
+├── app.py
+├── templates/
+│   └── index.html
+├── static/
+│   ├── style.css
+│   └── avatar.png
+
+
+🔹 STEP 5 — Virtual Environment (Optional but Professional)
+
+Terminal me project folder ke andar:
+
+python -m venv .venv
+.venv\Scripts\activate
+
+
+🔹 STEP 6 — Required Libraries Install
+pip install flask requests
+
+
+
